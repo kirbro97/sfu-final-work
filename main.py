@@ -34,8 +34,24 @@ def deadline_score(pass_date: str, deadline_date: str) -> int:
     return score
 
 
+def late_list(grades: dict, deadline_date: str) -> list[str]:
+    """Возвращает список студентов, сдавших работу после дедлайна."""
+    deadline_datetime = parse_date(deadline_date)
+    late_students = []
+
+    for surname, pass_date in grades.items():
+        pass_datetime = parse_date(pass_date)
+
+        if pass_datetime > deadline_datetime:
+            late_students.append(surname)
+
+    late_students.sort()
+
+    return late_students
+
+
 def main() -> None:
-    """Проверяет работу функции deadline_score."""
+    """Проверяет работу функций итогового задания."""
     print("Итоговая работа. Вариант 2.")
     print()
 
@@ -50,6 +66,17 @@ def main() -> None:
     print(
         "31.12.2020 / 02.09.2020:",
         deadline_score("31.12.2020", "02.09.2020"),
+    )
+
+    grades = {
+        "Иванов": "03.09.2020",
+        "Петров": "01.09.2020",
+    }
+
+    print()
+    print(
+        "Сдали позже срока:",
+        late_list(grades, "02.09.2020"),
     )
 
 
