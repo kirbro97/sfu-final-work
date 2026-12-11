@@ -1,12 +1,56 @@
-"""Итоговая работа. Вариант 2.
+from datetime import datetime
 
-Система оценивания работ с учётом даты сдачи.
-"""
+
+def parse_date(date_string: str) -> datetime:
+    """Преобразует строку даты в объект datetime."""
+    try:
+        date = datetime.strptime(date_string, "%d.%m.%Y")
+    except ValueError as error:
+        raise ValueError(
+            "Дата должна быть в формате DD.MM.YYYY."
+        ) from error
+
+    return date
+
+
+def deadline_score(pass_date: str, deadline_date: str) -> int:
+    """Определяет оценку с учётом даты сдачи работы."""
+    pass_datetime = parse_date(pass_date)
+    deadline_datetime = parse_date(deadline_date)
+
+    if pass_datetime <= deadline_datetime:
+        return 5
+
+    delay_days = (pass_datetime - deadline_datetime).days
+
+    # Даже один день после дедлайна считается первой неделей просрочки.
+    weeks_late = (delay_days - 1) // 7 + 1
+
+    score = 5 - weeks_late
+
+    if score < 0:
+        return 0
+
+    return score
 
 
 def main() -> None:
-    """Запускает программу."""
+    """Проверяет работу функции deadline_score."""
     print("Итоговая работа. Вариант 2.")
+    print()
+
+    print(
+        "01.09.2020 / 02.09.2020:",
+        deadline_score("01.09.2020", "02.09.2020"),
+    )
+    print(
+        "03.09.2020 / 02.09.2020:",
+        deadline_score("03.09.2020", "02.09.2020"),
+    )
+    print(
+        "31.12.2020 / 02.09.2020:",
+        deadline_score("31.12.2020", "02.09.2020"),
+    )
 
 
 if __name__ == "__main__":
