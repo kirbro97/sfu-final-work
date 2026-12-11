@@ -22,10 +22,7 @@ def deadline_score(pass_date: str, deadline_date: str) -> int:
         return 5
 
     delay_days = (pass_datetime - deadline_datetime).days
-
-    # Даже один день после дедлайна считается первой неделей просрочки.
     weeks_late = (delay_days - 1) // 7 + 1
-
     score = 5 - weeks_late
 
     if score < 0:
@@ -55,6 +52,7 @@ def main() -> None:
     print("Итоговая работа. Вариант 2.")
     print()
 
+    print("Примеры из задания:")
     print(
         "01.09.2020 / 02.09.2020:",
         deadline_score("01.09.2020", "02.09.2020"),
@@ -73,11 +71,35 @@ def main() -> None:
         "Петров": "01.09.2020",
     }
 
-    print()
     print(
         "Сдали позже срока:",
         late_list(grades, "02.09.2020"),
     )
+
+    print()
+    print("Собственные примеры:")
+
+    print(
+        "10.09.2020 / 02.09.2020:",
+        deadline_score("10.09.2020", "02.09.2020"),
+    )
+
+    more_grades = {
+        "Сидоров": "10.09.2020",
+        "Алексеев": "01.09.2020",
+        "Кузнецов": "15.09.2020",
+        "Белов": "02.09.2020",
+    }
+
+    print(
+        "Сдали позже срока:",
+        late_list(more_grades, "02.09.2020"),
+    )
+
+    try:
+        deadline_score("2020-09-03", "02.09.2020")
+    except ValueError as error:
+        print("Проверка неправильной даты:", error)
 
 
 if __name__ == "__main__":
